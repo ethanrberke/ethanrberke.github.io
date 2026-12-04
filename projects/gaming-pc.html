@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaming PC | Ethan Berke</title>
+<meta name="description" content="A gaming and engineering workstation I planned, built, and set up for positive-pressure airflow.">
+<meta property="og:title" content="Gaming PC | Ethan Berke">
+<meta property="og:description" content="A gaming and engineering workstation I planned, built, and set up for positive-pressure airflow.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ethan Berke</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../files/Ethan-Berke-Resume.pdf">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <h1>Gaming PC</h1>
+      <p class="lede">I selected every component for and built my own custom gaming and work PC, from compatibility planning and assembly to cable management and cooling setup.</p>
+      <dl class="specs"><div><dt>Type</dt><dd>Personal project</dd></div><div><dt>Tools</dt><dd>PCPartPicker, SignalRGB</dd></div></dl>
+      
+    </div>
+    <figure class="lead-fig"><a class="zoom" href="../img/gaming-pc/pc.webp" data-caption="The finished build"><div class="ph"><img src="../img/gaming-pc/pc.webp" width="1800" height="1350" alt="The finished PC with blue RGB fans next to a monitor on a desk" fetchpriority="high" decoding="async"></div></a></figure>
+    <article class="prose">
+<p>I wanted a computer that could handle both gaming and engineering software.</p>
+<h2>Specs</h2>
+<ul class="spec-list"><li><b>CPU</b><span>AMD Ryzen 7 9800X3D</span></li><li><b>Motherboard</b><span>MSI B650 Plus WiFi</span></li><li><b>GPU</b><span>ASRock Radeon RX 9070 XT</span></li><li><b>RAM</b><span>48 GB DDR5 6000 MHz CL30</span></li><li><b>Cooling</b><span>360 mm AIO liquid cooler, 6 case fans</span></li><li><b>Storage</b><span>2 TB NVMe SSD</span></li><li><b>Power supply</b><span>Corsair RM850e 850 W</span></li><li><b>Case</b><span>Corsair 3500X ARGB</span></li></ul>
+<h2>Planning and cooling</h2>
+<p>Before buying anything, I planned the full build using PCPartPicker, a tool that checks compatibility between parts. I sized the power supply to provide enough power for both the GPU and CPU while leaving some headroom for minor upgrades in the future.</p>
+<p>For cooling, I designed the case airflow around positive pressure, with more intake fans than exhaust fans. Keeping the pressure inside the case slightly higher than outside helps keep dirt and dust from being pulled in through gaps, which prevents future issues. Air is pulled in through the front of the case and exhausted out the back. The AIO cooler is set up in a pull configuration, so the hot air coming off the radiator is immediately exhausted by the rear fan instead of circulating inside the case.</p>
+<h2>Troubleshooting</h2>
+<p>The build required a decent amount of troubleshooting. The motherboard needed a BIOS update before it would even boot with the AMD Ryzen 7 9800X3D CPU. Since the initial build, I have also had to fix power cables that came undone and reseat RAM that wasn’t fully seated after cleaning. The most time-consuming part was setting up the RGB lighting with SignalRGB, which added nothing to performance but made the setup look great. Today, the lighting is the only part of the build I’ve had to keep adjusting.</p>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="lightsaber.html"><small>Previous project</small><strong>Star Wars Lightsaber Parts</strong></a>
+      <a class="next" href="turtlebot.html"><small>Next project</small><strong>TurtleBot 3 Navigation and Obstacle Avoidance</strong></a>
+    </nav>
+  </div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <dl class="contact">
+      <div><dt>Email</dt><dd><a href="mailto:ethanberke123@gmail.com">ethanberke123@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+14703891130">470-389-1130</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ethanrberke">linkedin.com/in/ethanrberke</a></dd></div>
+      <div><dt>Resume</dt><dd><a href="../files/Ethan-Berke-Resume.pdf">Download PDF</a> <span style="color:var(--night-muted);font-size:15px">(131 KB)</span></dd></div>
+    </dl>
+    <p class="fine">© 2026 Ethan Berke</p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

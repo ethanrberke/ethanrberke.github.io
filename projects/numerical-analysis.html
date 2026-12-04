@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Numerical Analysis Projects | Ethan Berke</title>
+<meta name="description" content="MATLAB models of a mass-spring-damper system, 2D heat conduction in an electronics container, and an experimental test rig.">
+<meta property="og:title" content="Numerical Analysis Projects | Ethan Berke">
+<meta property="og:description" content="MATLAB models of a mass-spring-damper system, 2D heat conduction in an electronics container, and an experimental test rig.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ethan Berke</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../files/Ethan-Berke-Resume.pdf">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <h1>Numerical Analysis Projects</h1>
+      <p class="lede">Across many classes at Georgia Tech, I have analyzed various systems using numerical techniques.</p>
+      <dl class="specs"><div><dt>Courses</dt><dd>System Dynamics; ME 3345 Heat Transfer; ME 3057 Experimental Methodology</dd></div><div><dt>When</dt><dd>2025 to 2026</dd></div><div><dt>Tools</dt><dd>MATLAB, transfer functions, finite difference methods, uncertainty analysis</dd></div></dl>
+      
+    </div>
+    
+    <article class="prose">
+<h2>System dynamics: masses, springs, and dampers</h2>
+<p>The first numerical project I am showcasing is from the System Dynamics course at Georgia Tech. Using MATLAB, a transfer function for a complex system of masses, springs, and dampers was found and numerically analyzed. Next, I was given a block diagram to adjust to create a pole at -2. Below is the problem description and my final report.</p>
+<figure class="fig"><a class="zoom" href="../img/numerical/mass-spring-damper.webp" data-caption="The mass-spring-damper system from the problem description"><div class="ph"><img src="../img/numerical/mass-spring-damper.webp" width="657" height="447" alt="Diagram of two masses connected by springs and a damper with input force u" loading="lazy" decoding="async"></div></a><figcaption>The mass-spring-damper system from the problem description</figcaption></figure>
+<ul class="files"><li><a href="../files/System-Dynamics-Problem-Part-1.pdf">Problem description, part 1</a><span>PDF, 232 KB</span></li><li><a href="../files/System-Dynamics-Problem-Part-2.pdf">Problem description, part 2</a><span>PDF, 195 KB</span></li><li><a href="../files/System-Dynamics-Report.pdf">My final report</a><span>PDF, 257 KB</span></li></ul>
+<h2>Heat transfer in an electronics container</h2>
+<p>Another project I have completed is a finite heat transfer analysis of an electronics container. This project was used to investigate the steady-state two-dimensional temperature distribution of a rectangular container, which was subject to internal heat generation and cooling via convection. The system was modeled using a finite difference method, where the anisotropic thermal conductivity and varying convection coefficients along the boundaries were accounted for. These simulations were performed for multiple cases and values of convection coefficient on the y-surface (h = 10 to 100 W/m²·K) while maintaining constant cooling conditions. The results demonstrate that increasing the convection coefficient significantly reduced the temperature within the domain and aided with the removal of heat from the system. Overall, the study essentially highlights the influence both convection and directional thermal conductivity have on heat transfer performance. Below is my team's full report. I specifically contributed all MATLAB code and figures to the final report, with assistance from my team on the report body.</p>
+<figure class="fig duo"><a class="zoom" href="../img/numerical/contour-h10.webp" data-caption="Temperature contours from my MATLAB code at h = 10 and h = 100 W/m²·K"><div class="ph"><img src="../img/numerical/contour-h10.webp" width="756" height="520" alt="Temperature contour plot at h = 10 W/m²K, with temperatures from 200 to 250 °C" loading="lazy" decoding="async"></div></a><a class="zoom" href="../img/numerical/contour-h100.webp" data-caption="Temperature contours from my MATLAB code at h = 10 and h = 100 W/m²·K"><div class="ph"><img src="../img/numerical/contour-h100.webp" width="756" height="520" alt="Temperature contour plot at h = 100 W/m²K, with temperatures from 70 to 88 °C" loading="lazy" decoding="async"></div></a><figcaption>Temperature contours from my MATLAB code at h = 10 and h = 100 W/m²·K</figcaption></figure>
+<ul class="files"><li><a href="../files/ME3345-Heat-Transfer-Report.pdf">Team report</a><span>PDF, 566 KB</span></li></ul>
+<h2>Experimental methodology: test rig design</h2>
+<p>While not full projects, for my Experimental Methodology course, I completed various experiments, each with their own report. This class culminated in an experimental design project, where students design the testing rig for measuring temperature and ultimate stress of a test sample. MATLAB was used to iteratively “test” each configuration, analyzing measurement uncertainties and cost to ensure the configuration was valid under the constraints of the design problem. Below is my final report for this project.</p>
+<figure class="fig"><a class="zoom" href="../img/numerical/test-rig-diagram.webp" data-caption="Test rig concept with signal conditioning and data acquisition"><div class="ph"><img src="../img/numerical/test-rig-diagram.webp" width="1600" height="1162" alt="Block diagram of the test rig: oven, hydraulic actuator, test specimen, thermocouple, load cell, signal conditioning, and DAQ" loading="lazy" decoding="async"></div></a><figcaption>Test rig concept with signal conditioning and data acquisition</figcaption></figure>
+<ul class="files"><li><a href="../files/ME3057-Experimental-Design-Report.pdf">Final report</a><span>PDF, 565 KB</span></li></ul>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="stix.html"><small>Previous project</small><strong>Stix Furniture Modeling System</strong></a>
+      <a class="next" href="desk-toy.html"><small>Next project</small><strong>ME1670 3D Printed Desk Toy</strong></a>
+    </nav>
+  </div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <dl class="contact">
+      <div><dt>Email</dt><dd><a href="mailto:ethanberke123@gmail.com">ethanberke123@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+14703891130">470-389-1130</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ethanrberke">linkedin.com/in/ethanrberke</a></dd></div>
+      <div><dt>Resume</dt><dd><a href="../files/Ethan-Berke-Resume.pdf">Download PDF</a> <span style="color:var(--night-muted);font-size:15px">(131 KB)</span></dd></div>
+    </dl>
+    <p class="fine">© 2026 Ethan Berke</p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TurtleBot 3 Navigation and Obstacle Avoidance | Ethan Berke</title>
+<meta name="description" content="Programmed a TurtleBot 3 with a partner to run a three-row obstacle course on its own, using odometry, feedback control, and LiDAR.">
+<meta property="og:title" content="TurtleBot 3 Navigation and Obstacle Avoidance | Ethan Berke">
+<meta property="og:description" content="Programmed a TurtleBot 3 with a partner to run a three-row obstacle course on its own, using odometry, feedback control, and LiDAR.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../index.html">Ethan Berke</a>
+    <nav class="nav" aria-label="Main">
+      <a href="../index.html#projects">Projects</a>
+      <a href="../index.html#about">About</a>
+      <a href="../files/Ethan-Berke-Resume.pdf">Resume</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap">
+    <div class="proj-head">
+      <a class="back" href="../index.html#projects">All projects</a>
+      <h1>TurtleBot 3 Navigation and Obstacle Avoidance</h1>
+      <p class="lede">For Robotics class (ME 4451), my partner and I programmed a TurtleBot 3 over four labs to track its position, drive smoothly, and detect obstacles with LiDAR, ending with a fully autonomous run through a three-row obstacle course.</p>
+      <dl class="specs"><div><dt>Course</dt><dd>ME 4451 Robotics</dd></div><div><dt>When</dt><dd>Fall 2026</dd></div><div><dt>Team</dt><dd>Two, with a lab partner</dd></div><div><dt>Tools</dt><dd>MATLAB, ROS, LiDAR, wheel encoders and IMU, proportional control</dd></div></dl>
+      
+    </div>
+    <figure class="lead-fig"><a class="zoom" href="../img/turtlebot/turtlebot3-hardware.webp" data-caption="The TurtleBot 3 and its main components"><div class="ph"><img src="../img/turtlebot/turtlebot3-hardware.webp" width="800" height="600" alt="TurtleBot 3 with its LiDAR, single board computer, OpenCR board, motors, and battery labeled" fetchpriority="high" decoding="async"></div></a></figure>
+    <article class="prose">
+<p>Each lab added a new piece to the robot: tracking its own position with odometry, driving smoothly between points with feedback control, and detecting obstacles with its LiDAR sensor. All code was written in MATLAB and sent commands to the robot through ROS.</p>
+<h2>The course</h2>
+<p>The final lab was a race course down an aisle between two rows of tables. The course had three rows of three cylindrical obstacles with nominal diameters of 8, 5, and 3 inches. The robot had to pass the largest obstacle in the first row, the medium obstacle in the second, and the smallest in the third, stopping in a box past each row before moving on, all within a three-minute limit. Since the obstacles could be placed in any order, the robot had to find, measure, and choose each target on its own.</p>
+<h2>Localization and control</h2>
+<p>To know where it was on the course, the robot used the pose estimator we built in Lab 8, which combined distance traveled from the wheel encoders with heading from the IMU. Odometry slowly drifts over time, so the robot also used each row of obstacles as a reference. Since the three obstacles in a row are centered on the aisle, the average of their measured positions shows where the center of the aisle actually is, which let the robot correct for sideways drift at every row. For movement, the robot used a proportional controller running about 15 times per second. Forward speed was based on the distance to the next point, and turning speed was based on how far off its heading was. This allowed the robot to steer and drive at the same time, only stopping to turn in place when it was more than 35 degrees off course, which kept its motion smooth.</p>
+<h2>Finding the right obstacle</h2>
+<p>To find each target, the robot stopped about 0.7 meters in front of each row and scanned it with the LiDAR. A single scan contains random dropouts and noise, so the robot combined five scans, took the median distance for each beam, and then filtered out single-beam glitches. It only kept points within 75 degrees of straight ahead and inside the aisle, which removed the tables from the scan. The remaining points were grouped into clusters, and each obstacle’s diameter was calculated from how wide it appeared in the scan. Instead of comparing these to the nominal sizes, the robot ranked the three obstacles by size. That let it pick the correct target even though the real obstacles were 2 to 3 inches larger than their nominal sizes. Using our obstacle avoidance from Lab 7, the robot then drove up to the target, measured it again up close, passed it on the side toward the center of the aisle, and stopped in the box past the row.</p>
+<h2>Results</h2>
+<p>We ran the course twice, and both attempts went perfectly, with the robot passing the correct obstacle in every row and reaching all three boxes. The path maps below are simulations of our final code on three different obstacle layouts. This project gave me hands-on experience with state estimation, feedback control, and sensor processing, and showed me how each piece depends on the others for a robot to run fully on its own.</p>
+<figure class="fig"><a class="zoom" href="../img/turtlebot/simulated-runs.webp" data-caption="Simulated runs with varying obstacle positions"><div class="ph"><img src="../img/turtlebot/simulated-runs.webp" width="1465" height="1800" alt="Three simulated path maps of the TurtleBot passing the correct obstacle in each row on different layouts" loading="lazy" decoding="async"></div></a><figcaption>Simulated runs with varying obstacle positions</figcaption></figure>
+    </article>
+    <nav class="pager" aria-label="More projects">
+      <a href="gaming-pc.html"><small>Previous project</small><strong>Gaming PC</strong></a>
+      <a class="next" href="macropad.html"><small>Next project</small><strong>Adafruit Macropad</strong></a>
+    </nav>
+  </div>
+</main>
+<footer class="foot" id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <dl class="contact">
+      <div><dt>Email</dt><dd><a href="mailto:ethanberke123@gmail.com">ethanberke123@gmail.com</a></dd></div>
+      <div><dt>Phone</dt><dd><a href="tel:+14703891130">470-389-1130</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ethanrberke">linkedin.com/in/ethanrberke</a></dd></div>
+      <div><dt>Resume</dt><dd><a href="../files/Ethan-Berke-Resume.pdf">Download PDF</a> <span style="color:var(--night-muted);font-size:15px">(131 KB)</span></dd></div>
+    </dl>
+    <p class="fine">© 2026 Ethan Berke</p>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
